@@ -1572,6 +1572,7 @@ textarea {
     <a href="#services">Services</a>
     <a href="#programs">Programs</a>
     <a href="#updates">Updates</a>
+    <a id="statistics-nav" href="naturalization-statistics.html#en">Statistics</a>
     <a href="#platform">Calculator</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -2413,6 +2414,7 @@ const ruText = {
   "Services": "Услуги",
   "Programs": "Программы",
   "Updates": "Обновления",
+  "Statistics": "Статистика",
   "Calculator": "Калькулятор",
   "Clients": "Клиенты",
   "Process": "Процесс",
@@ -2738,6 +2740,7 @@ const esText = {
   "Services": "Servicios",
   "Programs": "Programas",
   "Updates": "Actualizaciones",
+  "Statistics": "Estadísticas",
   "Calculator": "Calculadora",
   "Clients": "Clientes",
   "Process": "Proceso",
@@ -2977,6 +2980,7 @@ function setLanguage(lang) {
   const dictionaries = { ru: ruText, es: esText };
   const placeholders = { ru: ruPlaceholders, es: esPlaceholders };
   document.documentElement.lang = lang;
+  document.getElementById("statistics-nav").href = "naturalization-statistics.html#" + lang;
   document.querySelectorAll("[data-lang-option]").forEach(button => {
     button.classList.toggle("is-active", button.dataset.langOption === lang);
   });
