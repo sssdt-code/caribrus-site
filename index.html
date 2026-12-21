@@ -1560,7 +1560,7 @@ textarea {
   }
 }
 </style>
-<style id="section-navigation">main>section[hidden]{display:none!important}.quick-navigation{max-width:1180px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick-navigation a{display:block;border:1px solid #d5e1e4;border-radius:10px;padding:22px;background:#fff;color:#102f39;font-weight:750;text-decoration:none}.quick-navigation a:hover{background:#edf5f5}.quick-navigation[hidden]{display:none!important}.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}.site-header .nav{display:flex;flex-wrap:wrap;gap:14px}.site-header{flex-wrap:wrap}@media(max-width:1050px){.site-header .nav{display:flex!important;order:3;width:100%;justify-content:center;gap:12px;padding:8px 0;font-size:13px}}@media(max-width:600px){.quick-navigation{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px}.quick-navigation a{padding:15px}.site-header .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}</style></head>
+<style id="section-navigation">main>section[hidden]{display:none!important}.quick-navigation{max-width:1180px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick-navigation a{display:block;border:1px solid #d5e1e4;border-radius:10px;padding:22px;background:#fff;color:#102f39;font-weight:750;text-decoration:none}.quick-navigation a:hover{background:#edf5f5}.quick-navigation[hidden]{display:none!important}.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}.site-header .nav{display:flex;flex-wrap:wrap;gap:14px}.site-header{flex-wrap:wrap}@media(max-width:1050px){.site-header .nav{display:flex!important;order:3;width:100%;justify-content:center;gap:12px;padding:8px 0;font-size:13px}}@media(max-width:600px){.quick-navigation{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px}.quick-navigation a{padding:15px}.site-header .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}</style><noscript><style>main>section[hidden]{display:block!important}</style></noscript><style>.site-header{position:sticky;top:0;z-index:100}main>section{scroll-margin-top:145px}</style></head>
 
 <body>
 <header class="site-header">
@@ -1606,7 +1606,7 @@ textarea {
     </div>
   </section><div class="quick-navigation" id="quick-navigation" aria-label="Explore CaribRus"><a href="#services">Services</a><a href="#programs">Programs</a><a href="#updates">Updates</a><a id="statistics-quick" href="naturalization-statistics.html#en">Statistics</a><a href="#platform">Calculator</a><a href="#contact">Contact</a></div>
 
-  <section class="section" id="services">
+  <section class="section" id="services" hidden>
     <div class="section-inner split">
       <div class="photo-panel">
         <img src="dominican-pier-seated.jpg" alt="Caribbean lifestyle in the Dominican Republic">
@@ -1716,7 +1716,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section programs" id="programs">
+  <section class="section programs" id="programs" hidden>
     <div class="section-inner">
       <div class="section-head">
         <div>
@@ -1772,7 +1772,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section verified-guide" id="verified-2026">
+  <section class="section verified-guide" id="verified-2026" hidden>
     <div class="section-inner verified-panel">
       <div>
         <div class="section-kicker">Official 2026 Check</div>
@@ -1802,7 +1802,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section updates-section" id="updates">
+  <section class="section updates-section" id="updates" hidden>
     <div class="section-inner">
       <div class="section-head">
         <div>
@@ -1844,7 +1844,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section platform" id="platform">
+  <section class="section platform" id="platform" hidden>
     <div class="section-inner">
       <div class="section-head">
         <div>
@@ -1986,7 +1986,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section audiences" id="clients">
+  <section class="section audiences" id="clients" hidden>
     <div class="section-inner">
       <div class="section-head">
         <div>
@@ -2030,7 +2030,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section process" id="process">
+  <section class="section process" id="process" hidden>
     <div class="section-inner">
       <div class="section-head">
         <div>
@@ -2086,7 +2086,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section scenarios" id="scenarios">
+  <section class="section scenarios" id="scenarios" hidden>
     <div class="section-inner">
       <div class="section-head">
         <div>
@@ -2116,7 +2116,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section partners" id="partners">
+  <section class="section partners" id="partners" hidden>
     <div class="section-inner partner-panel">
       <div class="partner-copy">
         <div class="section-kicker">Real Estate Partners</div>
@@ -2135,7 +2135,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section faq" id="faq">
+  <section class="section faq" id="faq" hidden>
     <div class="section-inner">
       <div class="section-head">
         <div>
@@ -2229,7 +2229,7 @@ textarea {
     </div>
   </section>
 
-  <section class="section contact" id="contact">
+  <section class="section contact" id="contact" hidden>
     <div class="section-inner contact-grid">
       <div>
         <div class="section-kicker">Start Here</div>
@@ -3328,5 +3328,5 @@ if (savedCaseSnapshot) {
   }
 }
 </script>
-<script id="section-router">(function(){const groups={services:['services','clients','process','faq'],programs:['programs','verified-2026','scenarios'],updates:['updates'],platform:['platform'],contact:['contact','partners']};function render(){const key=location.hash.slice(1);const active=Object.keys(groups).find(k=>groups[k].includes(key));const ids=active?groups[active]:[];document.querySelectorAll('main>section').forEach(s=>{s.hidden=active?!ids.includes(s.id):!s.classList.contains('hero')});document.getElementById('quick-navigation').hidden=!!active;document.querySelectorAll('.nav a').forEach(a=>{if(active&&a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(active){const target=document.getElementById(key);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}else window.scrollTo(0,0)}window.addEventListener('hashchange',render);render()})();</script></body>
+<script id="section-router">(function(){const groups={services:['services','clients','process','faq'],programs:['programs','verified-2026','scenarios'],updates:['updates'],platform:['platform'],contact:['contact','partners']};function render(){const key=location.hash.slice(1);const active=Object.keys(groups).find(k=>groups[k].includes(key));const ids=active?groups[active]:[];document.querySelectorAll('main>section').forEach(s=>{s.hidden=active?!ids.includes(s.id):!s.classList.contains('hero')});const quick=document.getElementById('quick-navigation');if(quick)quick.hidden=!!active;document.querySelectorAll('.nav a').forEach(a=>{if(active&&a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(active){const target=document.getElementById(key);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}else window.scrollTo(0,0)}window.addEventListener('hashchange',render);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>requestAnimationFrame(render)));render()})();</script></body>
 </html>
