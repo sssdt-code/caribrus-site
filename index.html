@@ -1560,7 +1560,7 @@ textarea {
   }
 }
 </style>
-<style id="section-navigation">main>section[hidden]{display:none!important}.quick-navigation{max-width:1180px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick-navigation a{display:block;border:1px solid #d5e1e4;border-radius:10px;padding:22px;background:#fff;color:#102f39;font-weight:750;text-decoration:none}.quick-navigation a:hover{background:#edf5f5}.quick-navigation[hidden]{display:none!important}.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}.site-header .nav{display:flex;flex-wrap:wrap;gap:14px}.site-header{flex-wrap:wrap}@media(max-width:1050px){.site-header .nav{display:flex!important;order:3;width:100%;justify-content:center;gap:12px;padding:8px 0;font-size:13px}}@media(max-width:600px){.quick-navigation{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px}.quick-navigation a{padding:15px}.site-header .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}</style><noscript><style>main>section[hidden]{display:block!important}</style></noscript><style>.site-header{position:sticky;top:0;z-index:100}main>section{scroll-margin-top:145px}</style></head>
+<style id="section-navigation">main>section[hidden]{display:none!important}.quick-navigation{max-width:1180px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick-navigation a{display:block;border:1px solid #d5e1e4;border-radius:10px;padding:22px;background:#fff;color:#102f39;font-weight:750;text-decoration:none}.quick-navigation a:hover{background:#edf5f5}.quick-navigation[hidden]{display:none!important}.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}.site-header .nav{display:flex;flex-wrap:wrap;gap:14px}.site-header{flex-wrap:wrap}@media(max-width:1050px){.site-header .nav{display:flex!important;order:3;width:100%;justify-content:center;gap:12px;padding:8px 0;font-size:13px}}@media(max-width:600px){.quick-navigation{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px}.quick-navigation a{padding:15px}.site-header .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}</style><noscript><style>main>section[hidden]{display:block!important}</style></noscript><style>.site-header{position:sticky;top:0;z-index:100}main>section{scroll-margin-top:145px}</style><style>.news-filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.news-filters button{border:1px solid #b8cbd0;border-radius:8px;background:white;color:#173743;padding:10px 15px;font:inherit;cursor:pointer}.news-filters button[aria-pressed=true]{background:#126a73;color:white;border-color:#126a73}[data-news-category][hidden]{display:none!important}</style></head>
 
 <body>
 <header class="site-header">
@@ -1811,8 +1811,8 @@ textarea {
         </div>
         <p>Only changes with practical value for residency, naturalization, and Dominican identity documents. Every confirmed item includes the authority, publication date, and a direct official source.</p>
       </div>
-      <div class="updates-grid">
-        <article class="update-card">
+      <div class="news-filters" role="group" aria-label="News categories"><button type="button" data-news-filter="all" aria-pressed="true" data-ru="Все новости" data-es="Todas las noticias">All news</button><button type="button" data-news-filter="residency" aria-pressed="false" data-ru="Новости резиденции" data-es="Noticias de residencia">Residency news</button><button type="button" data-news-filter="naturalization" aria-pressed="false" data-ru="Новости натурализации" data-es="Noticias de naturalización">Naturalization news</button><button type="button" data-news-filter="general" aria-pressed="false" data-ru="Общие новости" data-es="Noticias generales">General news</button></div><div class="updates-grid">
+        <article class="update-card" data-news-category="naturalization">
           <div class="update-meta">
             <span class="update-status">Confirmed official update</span>
             <span class="update-date">MIP · September 4, 2026</span>
@@ -1821,7 +1821,7 @@ textarea {
           <p>MIP announced that the transition period ends September 30 and that applications will be handled under the new procedure from October 1.</p>
           <a class="update-link" href="update-naturalization-procedure-2026.html">What applicants should do →</a>
         </article>
-        <article class="update-card">
+        <article class="update-card" data-news-category="general">
           <div class="update-meta">
             <span class="update-status">Confirmed official update</span>
             <span class="update-date">JCE · August 27, 2026</span>
@@ -1830,7 +1830,7 @@ textarea {
           <p>From August 28, Dominican citizens may renew the new cédula regardless of their month of birth. The previous format stops being accepted April 1, 2027.</p>
           <a class="update-link" href="update-cedula-renewal-2026.html">Read the practical summary →</a>
         </article>
-        <article class="update-card">
+        <article class="update-card" data-news-category="residency">
           <div class="update-meta">
             <span class="update-status">Official figures verified</span>
             <span class="update-date">DGM · September 14, 2026</span>
@@ -2411,6 +2411,10 @@ textarea {
 const endpoint = "https://script.google.com/macros/s/AKfycbx_rxzc9GX8KWD7UrQD3ig6__T43Y15kx7B-E8ReOI3d_yaSHuWRvrdzjoiXuxM39mTAg/exec";
 
 const ruText = {
+  "General news": "Общие новости",
+  "Naturalization news": "Новости натурализации",
+  "Residency news": "Новости резиденции",
+  "All news": "Все новости",
   "Services": "Услуги",
   "Programs": "Программы",
   "Updates": "Обновления",
@@ -2738,6 +2742,10 @@ const ruPlaceholders = {
 };
 
 const esText = {
+  "General news": "Noticias generales",
+  "Naturalization news": "Noticias de naturalización",
+  "Residency news": "Noticias de residencia",
+  "All news": "Todas las noticias",
   "Services": "Servicios",
   "Programs": "Programas",
   "Updates": "Actualizaciones",
@@ -3330,5 +3338,5 @@ if (savedCaseSnapshot) {
   }
 }
 </script>
-<script id="section-router">(function(){const groups={services:['services','clients','process','faq'],programs:['programs','verified-2026','scenarios'],updates:['updates'],platform:['platform'],contact:['contact','partners']};function render(){const key=location.hash.slice(1);const active=Object.keys(groups).find(k=>groups[k].includes(key));const ids=active?groups[active]:[];document.querySelectorAll('main>section').forEach(s=>{s.hidden=active?!ids.includes(s.id):!s.classList.contains('hero')});const quick=document.getElementById('quick-navigation');if(quick)quick.hidden=!!active;document.querySelectorAll('.nav a').forEach(a=>{if(active&&a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(active){const target=document.getElementById(key);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}else window.scrollTo(0,0)}window.addEventListener('hashchange',render);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>requestAnimationFrame(render)));render()})();</script></body>
+<script id="section-router">(function(){const groups={services:['services','clients','process','faq'],programs:['programs','verified-2026','scenarios'],updates:['updates'],platform:['platform'],contact:['contact','partners']};function render(){const key=location.hash.slice(1);const active=Object.keys(groups).find(k=>groups[k].includes(key));const ids=active?groups[active]:[];document.querySelectorAll('main>section').forEach(s=>{s.hidden=active?!ids.includes(s.id):!s.classList.contains('hero')});const quick=document.getElementById('quick-navigation');if(quick)quick.hidden=!!active;document.querySelectorAll('.nav a').forEach(a=>{if(active&&a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(active){const target=document.getElementById(key);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}else window.scrollTo(0,0)}window.addEventListener('hashchange',render);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>requestAnimationFrame(render)));render()})();</script><script>(function(){const buttons=document.querySelectorAll('[data-news-filter]');buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-news-category]').forEach(x=>x.hidden=b.dataset.newsFilter!=='all'&&x.dataset.newsCategory!==b.dataset.newsFilter)}));})();</script></body>
 </html>
