@@ -1560,7 +1560,7 @@ textarea {
   }
 }
 </style>
-</head>
+<style id="section-navigation">main>section[hidden]{display:none!important}.quick-navigation{max-width:1180px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quick-navigation a{display:block;border:1px solid #d5e1e4;border-radius:10px;padding:22px;background:#fff;color:#102f39;font-weight:750;text-decoration:none}.quick-navigation a:hover{background:#edf5f5}.quick-navigation[hidden]{display:none!important}.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}.site-header .nav{display:flex;flex-wrap:wrap;gap:14px}.site-header{flex-wrap:wrap}@media(max-width:1050px){.site-header .nav{display:flex!important;order:3;width:100%;justify-content:center;gap:12px;padding:8px 0;font-size:13px}}@media(max-width:600px){.quick-navigation{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px}.quick-navigation a{padding:15px}.site-header .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}</style></head>
 
 <body>
 <header class="site-header">
@@ -1604,7 +1604,7 @@ textarea {
       <div class="proof-item"><strong>Russia/CIS</strong><span>Second jurisdiction and family security</span></div>
       <div class="proof-item"><strong>B2B</strong><span>Real estate agents and relocation partners</span></div>
     </div>
-  </section>
+  </section><div class="quick-navigation" id="quick-navigation" aria-label="Explore CaribRus"><a href="#services">Services</a><a href="#programs">Programs</a><a href="#updates">Updates</a><a id="statistics-quick" href="naturalization-statistics.html#en">Statistics</a><a href="#platform">Calculator</a><a href="#contact">Contact</a></div>
 
   <section class="section" id="services">
     <div class="section-inner split">
@@ -2981,6 +2981,7 @@ function setLanguage(lang) {
   const placeholders = { ru: ruPlaceholders, es: esPlaceholders };
   document.documentElement.lang = lang;
   document.getElementById("statistics-nav").href = "naturalization-statistics.html#" + lang;
+  document.getElementById("statistics-quick").href = "naturalization-statistics.html#" + lang;
   document.querySelectorAll("[data-lang-option]").forEach(button => {
     button.classList.toggle("is-active", button.dataset.langOption === lang);
   });
@@ -3327,5 +3328,5 @@ if (savedCaseSnapshot) {
   }
 }
 </script>
-</body>
+<script id="section-router">(function(){const groups={services:['services','clients','process','faq'],programs:['programs','verified-2026','scenarios'],updates:['updates'],platform:['platform'],contact:['contact','partners']};function render(){const key=location.hash.slice(1);const active=Object.keys(groups).find(k=>groups[k].includes(key));const ids=active?groups[active]:[];document.querySelectorAll('main>section').forEach(s=>{s.hidden=active?!ids.includes(s.id):!s.classList.contains('hero')});document.getElementById('quick-navigation').hidden=!!active;document.querySelectorAll('.nav a').forEach(a=>{if(active&&a.getAttribute('href')==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(active){const target=document.getElementById(key);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}else window.scrollTo(0,0)}window.addEventListener('hashchange',render);render()})();</script></body>
 </html>
