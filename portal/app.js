@@ -39,14 +39,16 @@ function load(){
 load()
 $('#clear').onclick=()=>{bits=0;$('#tasks').querySelectorAll('input').forEach(c=>c.checked=false);save()}
 set('#title',t('Email sign-in','Acceso por correo','Вход по почте'))
-set('#note',t('Email sign-in is not available yet. You can use the checklist without signing in.','El acceso por correo aún no está disponible. Puedes usar la lista sin iniciar sesión.','Вход по почте пока недоступен. Списком можно пользоваться без регистрации.'))
-const mailReady=false
-if(mailReady) start().catch(()=>set('#status',failure()))
+set('#note',t('Loading…','Cargando…','Загрузка…'))
+start().catch(()=>{set('#note','');set('#status',failure())})
 function failure(){return t('Please try again later. Open the latest link in this browser.','Inténtalo más tarde. Abre el último enlace en este navegador.','Попробуйте ещё раз позже. Откройте последнюю ссылку в этом браузере.')}
 async function start(){
  const {createClient}=await import('./client.js')
  const db=createClient('https://kclhfsifeaaglvnmypsf.supabase.co','sb_publishable_lpcVLSGbNniQdrkiiFoClQ_HIKGPD7f',{auth:{flowType:'pkce',detectSessionInUrl:false,storage:localStorage,storageKey:"caribrus-portal-auth"}})
- const code=new URL(location.href).searchParams.get('code')
+ const params=new URL(location.href).searchParams
+ const code=params.get('code')
+ if(params.has('error')||location.hash.includes('error=')){history.replaceState(null,'','/portal/');set('#status',failure())}
+ db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'&& !$('#logout').hidden) location.replace('/portal/')})
  if(code){history.replaceState(null,'','/portal/');if((await db.auth.exchangeCodeForSession(code)).error)set('#status',failure())}
  const {data:{session}}=await db.auth.getSession()
  const f=$('form'),x=$('form input'),button=$('form button')
@@ -56,7 +58,10 @@ async function start(){
  $('#logout').onclick=async()=>{await db.auth.signOut({scope:'local'});localStorage.removeItem("caribrus-portal-auth");location.replace('/portal/')}
  set('#title',t('My profile','Mi perfil','Мой профиль'))
  set('#note',session.user.email)
- key+='-'+session.user.id;load()
+ const guest=bits
+ key+='-'+session.user.id
+ load()
+ if(guest && localStorage.getItem(key)===null){bits=guest;save();load()}
  const {data,error}=await db.from('profiles').select('display_name').eq('id',session.user.id).single()
  if(error)throw error
  x.value=data.display_name||'';x.maxLength=100;x.placeholder=t('Display name','Nombre','Имя')
@@ -70,8 +75,9 @@ async function start(){
  e.preventDefault();button.disabled=true
  try{
  const r=session?await db.from('profiles').update({display_name:x.value.trim()}).eq('id',session.user.id).select('display_name').single():await db.auth.signInWithOtp({email:x.value.trim(),options:{emailRedirectTo:'https://caribrus.com/portal/'}})
- if(r.error)throw r.error
- set('#status',session?t('Saved','Guardado','Сохранено'):t('Open the link from your email in this browser.','Abre el enlace del correo en este navegador.','Откройте ссылку из письма в этом браузере.'))
+ if(r.error){if(r.error.status===429){set('#status',t('Too many requests. Please wait before trying again.','Demasiadas solicitudes. Inténtalo más tarde.','Слишком много запросов. Попробуйте позже.'));return}throw r.error}
+ if(!session){button.hidden=true;setTimeout(()=>button.hidden=false,60000)}
+ set('#status',session?t('Saved','Guardado','Сохранено'):t('Open the latest email link in this browser on this device. Check spam too.','Abre el último enlace en este mismo navegador y dispositivo. Revisa también el spam.','Откройте последнюю ссылку из письма в этом же браузере на этом устройстве. Проверьте также папку «Спам».'))
  }catch{set('#status',failure())}finally{button.disabled=false}
  }
 }
